@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentor de LinkedIn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo"></span>
+        <span>Mentor de LinkedIn</span>
+      </div>
+      <a class="link-muted" href="#analisador">Entrar</a>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-text">
+          <h1>Otimize seu LinkedIn<br />para ser encontrado<br />pelos recrutadores.</h1>
+          <p>
+            Analise seu perfil ou currículo com IA focada em recrutamento e receba recomendações
+            práticas para aparecer mais nas buscas internas do LinkedIn.
+          </p>
+          <div class="hero-actions">
+            <a href="#analisador" class="btn btn-primary">Começar análise gratuita</a>
+            <a href="#planos" class="btn btn-link">Ver diferenças entre Free e Pró</a>
+          </div>
+          <div class="hero-foot">
+            <span>● Alinhado a critérios de ATS e buscadores do LinkedIn</span>
+            <span>● Comece grátis, sem cartão</span>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <div class="score-head">
+            <strong>Exemplo de pontuação</strong>
+            <span class="badge">Perfil otimizado</span>
+          </div>
+          <div class="meter-label">
+            <span>Encontrabilidade nas buscas</span>
+            <strong id="heroScore">82 / 100</strong>
+          </div>
+          <div class="meter"><span style="width: 82%"></span></div>
+          <div class="cols">
+            <div>
+              <h4>Pontos fortes</h4>
+              <ul>
+                <li>Headline clara com cargo + stack principal.</li>
+                <li>Seção Sobre com resultados e métricas.</li>
+                <li>Experiências com verbos de ação fortes.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Oportunidades</h4>
+              <ul>
+                <li>Faltam palavras-chave específicas de ferramentas.</li>
+                <li>Poucas recomendações e skills endossadas.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="planos" class="container plans">
+        <h2>Escolha como quer analisar seu perfil</h2>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <div class="plan-header"><h3>Free</h3><span class="pill">Comece aqui</span></div>
+            <p>Análise básica para você entender rapidamente como está seu perfil.</p>
+            <ul>
+              <li>Pontuação de encontrabilidade.</li>
+              <li>3–5 pontos fortes principais.</li>
+              <li>3–5 pontos de melhoria.</li>
+              <li>Palavras-chave sugeridas.</li>
+            </ul>
+          </article>
+
+          <article class="plan-card pro">
+            <div class="plan-header"><h3>Pró</h3><span class="pill pink">Recomendado</span></div>
+            <p>Análise aprofundada com recomendações prontas para copiar e colar no seu perfil.</p>
+            <ul>
+              <li>Todo o conteúdo do plano Free.</li>
+              <li>Sugestões de headline otimizadas para busca.</li>
+              <li>Texto sugerido para seção Sobre.</li>
+              <li>Ajustes nas experiências mais relevantes.</li>
+              <li>Plano de ação em passos simples.</li>
+            </ul>
+            <p class="price">R$ 29,90 / mês — cancele quando quiser.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="analisador" class="container analyzer">
+        <div class="plan-strip">
+          <div>
+            <small>SEU PLANO</small>
+            <strong id="currentPlan">Free — análise básica</strong>
+          </div>
+          <button id="upgradeBtn" class="btn btn-primary">Ativar versão Pró</button>
+        </div>
+
+        <div class="analyzer-grid">
+          <form id="analysisForm" class="panel">
+            <h3>Envie seu perfil para análise</h3>
+            <label>
+              Idioma da análise
+              <select id="lang">
+                <option>Português (Brasil) — recomendado</option>
+                <option>English (US)</option>
+                <option>Español</option>
+              </select>
+            </label>
+            <label>
+              URL do seu perfil no LinkedIn (opcional)
+              <input id="linkedinUrl" type="url" placeholder="https://www.linkedin.com/in/seu-perfil" />
+            </label>
+            <div class="two-col">
+              <label>
+                Conteúdo do perfil ou currículo
+                <textarea
+                  id="profileText"
+                  rows="8"
+                  placeholder="Cole aqui seu resumo, experiências e competências principais"
+                ></textarea>
+              </label>
+              <label>
+                PDF do currículo (opcional, recomendado)
+                <input id="pdfFile" type="file" accept="application/pdf" />
+                <small>A análise usa o texto colado ou sinaliza pontos gerais com base no arquivo enviado.</small>
+              </label>
+            </div>
+
+            <div class="actions-row">
+              <button type="submit" class="btn btn-secondary">Analisar</button>
+              <button type="button" id="proAnalysis" class="btn btn-outline">Gerar análise Pró</button>
+            </div>
+          </form>
+
+          <aside class="panel results">
+            <div class="tab-row">
+              <button class="tab active" data-tab="free">Análise Free</button>
+              <button class="tab" data-tab="pro">Análise Pró</button>
+            </div>
+            <div id="freeResult" class="result-block active">
+              <h4>Resultado da análise gratuita</h4>
+              <p>Nenhuma análise gratuita ainda. Envie seus dados ao lado.</p>
+            </div>
+            <div id="proResult" class="result-block">
+              <h4>Resultado da análise Pró</h4>
+              <p>Ative a assinatura para desbloquear recomendações avançadas.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
